@@ -1,17 +1,17 @@
-//your code here
 const imageContainer = document.getElementById("image-container");
 const resetBtn = document.getElementById("reset");
 const verifyBtn = document.getElementById("verify");
-const para =  document.getElementById("para");
+const para = document.getElementById("para");
 
-const imageClasses=["img1","img2","img3","img4","img5"];
+const imageClasses = ["img1", "img2", "img3", "img4", "img5"];
 let selectedImages = [];
 
 function loadImages() {
-	imageContainer.innerHTML="";
+  imageContainer.innerHTML = "";
 
-	const randomIndex=Math.floor(Math.random()*imageClasses.length);
-	const duplicateClass = imageClasses[randomIndex];
+  // 1. Pick a random class from imageClasses to duplicate
+  const randomIndex = Math.floor(Math.random() * imageClasses.length);
+  const duplicateClass = imageClasses[randomIndex];
 
   // 2. Make an array of 6 classes (5 unique + 1 duplicate)
   const tiles = [...imageClasses, duplicateClass];
@@ -23,11 +23,10 @@ function loadImages() {
   tiles.forEach((cls) => {
     const img = document.createElement("img");
     img.classList.add(cls);
-    img.dataset.img = cls; // saves "img1", "img2", etc. for easy comparison later
+    img.dataset.img = cls;
     img.addEventListener("click", () => handleImageClick(img));
     imageContainer.appendChild(img);
   });
-}
 }
 
 function handleImageClick(img) {
@@ -47,6 +46,7 @@ function handleImageClick(img) {
     verifyBtn.style.display = "none";
   }
 }
+
 resetBtn.addEventListener("click", () => {
   selectedImages.forEach((img) => img.classList.remove("selected"));
   selectedImages = [];
