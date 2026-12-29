@@ -53,6 +53,7 @@ resetBtn.addEventListener("click", () => {
   resetBtn.style.display = "none";
   verifyBtn.style.display = "none";
   para.textContent = "";
+  para.innerHTML = ""; // ensures the element is completely empty
 });
 
 verifyBtn.addEventListener("click", () => {
